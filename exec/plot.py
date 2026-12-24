@@ -92,7 +92,7 @@ def plot_operation(op, samples, output):
 
 def main():
     directory = Path(__file__).parent
-    with (directory / "out.csv").open(newline="", encoding="utf-8") as source:
+    with (directory / "exec_out.csv").open(newline="", encoding="utf-8") as source:
         samples = read_samples(source)
 
     for op in OPERATION_TITLES:

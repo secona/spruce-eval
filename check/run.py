@@ -20,7 +20,7 @@ def mismatch_values(stderr):
 
 
 def main():
-  with Path(__file__).with_name("out.csv").open("w", encoding="utf-8", newline="") as output:
+  with Path(__file__).with_name("check_out.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output)
     writer.writerow(("op", "name", "result", "row", "col", "actual", "expected"))
     output.flush()

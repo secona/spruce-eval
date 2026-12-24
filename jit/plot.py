@@ -172,7 +172,7 @@ def plot_phase_shares(phase_samples, output):
 
 def main():
     directory = Path(__file__).parent
-    with (directory / "out.csv").open(newline="", encoding="utf-8") as source:
+    with (directory / "jit_out.csv").open(newline="", encoding="utf-8") as source:
         samples, phase_samples = read_samples(source)
 
     plot_line_graph(samples, directory / "spruce-vs-triton-jit.png")

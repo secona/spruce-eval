@@ -112,7 +112,7 @@ def plot_counts(rows, destination, title):
 
 def main():
     directory = Path(__file__).parent
-    with (directory / "out.csv").open(newline="", encoding="utf-8") as source:
+    with (directory / "tile_count_out.csv").open(newline="", encoding="utf-8") as source:
         rows = read_counts(source)
 
     by_operation = defaultdict(list)

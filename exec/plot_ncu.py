@@ -84,7 +84,7 @@ def plot_operation(op, totals, destination):
 
 def main():
     directory = Path(__file__).parent
-    with (directory / "out_ncu.csv").open(newline="", encoding="utf-8") as source:
+    with (directory / "exec_out_ncu.csv").open(newline="", encoding="utf-8") as source:
         totals = read_totals(source)
 
     for op, counts in totals.items():
