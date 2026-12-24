@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 
 directory = Path(__file__).resolve().parent
 data = directory / "data"
-bin_dir = Path("/opt/spruce/bin")
+bin_dir = Path(os.environ.get("SPRUCE_EVAL_BIN_DIR", "/opt/spruce/bin"))
 results_dir = directory / "results"
 results_dir.mkdir(exist_ok=True)
 

@@ -1,0 +1,6 @@
+[submodule "third_party/nacho"]
+	path = third_party/nacho
+	url = https://github.com/rootjalex/nacho
+[submodule "third_party/spruce"]
+	path = third_party/spruce
+	url = https://github.com/secona/spruce

@@ -1,6 +1,13 @@
+cmake_minimum_required(VERSION 3.30)
+project(SpruceEval LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+find_package(CUDAToolkit REQUIRED)
+
+add_subdirectory(third_party/spruce EXCLUDE_FROM_ALL)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-add_subdirectory(nacho nacho EXCLUDE_FROM_ALL)
+add_subdirectory(third_party/nacho EXCLUDE_FROM_ALL)
 add_subdirectory(exec)
 add_subdirectory(check)
 add_subdirectory(tile_count)
@@ -32,14 +39,14 @@ add_library(spruce-nacho-spgemm-kernel STATIC
 )
 target_include_directories(spruce-nacho-spgemm-kernel PUBLIC
   "${nacho_generated}"
-  "${CMAKE_CURRENT_SOURCE_DIR}/nacho/runtime"
+  "${CMAKE_CURRENT_SOURCE_DIR}/third_party/nacho/runtime"
 )
 target_link_libraries(spruce-nacho-spgemm-kernel PRIVATE CUDA::cudart)
 
 foreach(operation IN ITEMS spgemm spmm mttkrp)
   add_executable(nacho-${operation} "exec/${operation}/nacho_${operation}.cu")
   target_link_libraries(nacho-${operation} PRIVATE
-    spruce-nacho-spgemm-kernel CUDA::toolkit CUDA::cudart Spruce)
+    spruce-nacho-spgemm-kernel CUDA::toolkit CUDA::cudart taco)
 endforeach()
 
 # The Nacho benchmark sources include TACO's C++17 headers.
