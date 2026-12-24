@@ -3,9 +3,8 @@
 import csv
 import subprocess
 import sys
-from pathlib import Path
 
-from common import CASES, bin_dir
+from common import CASES, bin_dir, results_dir
 
 
 def mismatch_values(stderr):
@@ -20,7 +19,7 @@ def mismatch_values(stderr):
 
 
 def main():
-  with Path(__file__).with_name("check_out.csv").open("w", encoding="utf-8", newline="") as output:
+  with (results_dir / "check_out.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output)
     writer.writerow(("op", "name", "result", "row", "col", "actual", "expected"))
     output.flush()

@@ -3,7 +3,6 @@
 import argparse
 import csv
 import math
-from pathlib import Path
 from statistics import median
 
 import matplotlib
@@ -11,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import LogLocator, PercentFormatter, StrMethodFormatter
+from common import results_dir
 
 
 PHASES = {
@@ -171,12 +171,11 @@ def plot_phase_shares(phase_samples, output):
 
 
 def main():
-    directory = Path(__file__).parent
-    with (directory / "jit_out.csv").open(newline="", encoding="utf-8") as source:
+    with (results_dir / "jit_out.csv").open(newline="", encoding="utf-8") as source:
         samples, phase_samples = read_samples(source)
 
-    plot_line_graph(samples, directory / "spruce-vs-triton-jit.png")
-    plot_phase_shares(phase_samples, directory / "spruce-vs-triton-jit-phases.png")
+    plot_line_graph(samples, results_dir / "spruce-vs-triton-jit.png")
+    plot_phase_shares(phase_samples, results_dir / "spruce-vs-triton-jit-phases.png")
 
     for size, group in samples.items():
         prefix = f"{size}×{size} " if size else ""

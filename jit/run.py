@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from common import bin_dir
+from common import bin_dir, results_dir
 
 
 def positive_int(value):
@@ -44,7 +44,7 @@ def main():
   args = parser.parse_args()
 
   os.environ["CUDA_CACHE_DISABLE"] = "1"
-  with Path(__file__).with_name("jit_out.csv").open("w", encoding="utf-8", newline="") as output:
+  with (results_dir / "jit_out.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("size", "repetition", "backend", "phase", "milliseconds"))
     output.flush()

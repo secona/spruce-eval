@@ -1,13 +1,13 @@
 import csv
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import SymLogNorm
+from common import results_dir
 
 
 COUNT_COLUMN = "tensor_core_instructions"
@@ -83,12 +83,11 @@ def plot_operation(op, totals, destination):
 
 
 def main():
-    directory = Path(__file__).parent
-    with (directory / "exec_out_ncu.csv").open(newline="", encoding="utf-8") as source:
+    with (results_dir / "exec_out_ncu.csv").open(newline="", encoding="utf-8") as source:
         totals = read_totals(source)
 
     for op, counts in totals.items():
-        destination = directory / f"ncu_{op}.png"
+        destination = results_dir / f"ncu_{op}.png"
         plot_operation(op, counts, destination)
         print(destination)
 

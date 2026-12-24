@@ -1,13 +1,13 @@
 import argparse
 import csv
 from collections import Counter, defaultdict
-from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
+from common import results_dir
 
 COUNT_COLUMNS = (
     "kind", "labels", "dimensions", "dense", "kept", "pruned", "pruned_pct"
@@ -111,8 +111,7 @@ def plot_counts(rows, destination, title):
 
 
 def main():
-    directory = Path(__file__).parent
-    with (directory / "tile_count_out.csv").open(newline="", encoding="utf-8") as source:
+    with (results_dir / "tile_count_out.csv").open(newline="", encoding="utf-8") as source:
         rows = read_counts(source)
 
     by_operation = defaultdict(list)
@@ -121,7 +120,7 @@ def main():
         by_operation[operation if operation in OPERATION_TITLES else "other"].append(row)
 
     for operation, group in by_operation.items():
-        destination = directory / f"tile_count_{operation}.png"
+        destination = results_dir / f"tile_count_{operation}.png"
         title = OPERATION_TITLES.get(operation, "Other operations")
         plot_counts(group, destination, f"Spruce tile pruning · {title}")
         print(destination)

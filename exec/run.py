@@ -3,9 +3,8 @@
 import csv
 import subprocess
 import sys
-from pathlib import Path
 
-from common import CASES, bin_dir
+from common import CASES, bin_dir, results_dir
 
 
 backends = ("spruce", "cusparse", "taco", "nacho")
@@ -14,7 +13,7 @@ def main():
   warmup = (sys.argv[1] if len(sys.argv) > 1 else "") or "5"
   iterations = (sys.argv[2] if len(sys.argv) > 2 else "") or "30"
 
-  with Path(__file__).with_name("exec_out.csv").open("w", encoding="utf-8", newline="") as output:
+  with (results_dir / "exec_out.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("op", "name", "backend", "phase", "ms"))
     output.flush()

@@ -1,7 +1,6 @@
 import csv
 import math
 from collections import defaultdict
-from pathlib import Path
 from statistics import median
 
 import matplotlib
@@ -9,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from common import CASES
+from common import CASES, results_dir
 
 
 BACKEND_STYLES = {
@@ -91,13 +90,12 @@ def plot_operation(op, samples, output):
 
 
 def main():
-    directory = Path(__file__).parent
-    with (directory / "exec_out.csv").open(newline="", encoding="utf-8") as source:
+    with (results_dir / "exec_out.csv").open(newline="", encoding="utf-8") as source:
         samples = read_samples(source)
 
     for op in OPERATION_TITLES:
         if op in samples:
-            output = directory / f"{op}.png"
+            output = results_dir / f"{op}.png"
             plot_operation(op, samples[op], output)
             print(output)
 

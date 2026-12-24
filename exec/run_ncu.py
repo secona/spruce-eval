@@ -5,9 +5,8 @@ import io
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
-from common import CASES, bin_dir
+from common import CASES, bin_dir, results_dir
 from .run import backends
 
 
@@ -60,7 +59,7 @@ def get_ncu():
 def main():
   ncu = get_ncu()
 
-  with Path(__file__).with_name("exec_out_ncu.csv").open("w", encoding="utf-8", newline="") as output:
+  with (results_dir / "exec_out_ncu.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("op", "case", "backend", "launch_id", "kernel", "tensor_core_instructions"))
     output.flush()

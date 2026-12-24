@@ -3,15 +3,14 @@
 import csv
 import subprocess
 import sys
-from pathlib import Path
 
-from common import CASES, bin_dir
+from common import CASES, bin_dir, results_dir
 
 
 def main():
   spruce_tile_count = bin_dir / "spruce-tile-count"
 
-  with Path(__file__).with_name("tile_count_out.csv").open("w", encoding="utf-8", newline="") as output:
+  with (results_dir / "tile_count_out.csv").open("w", encoding="utf-8", newline="") as output:
     writer = csv.writer(output)
     writer.writerow(("op", "name", "tile_size", "einsum", "kind", "labels", "dimensions", "dense", "kept", "pruned", "pruned_pct"))
     output.flush()
