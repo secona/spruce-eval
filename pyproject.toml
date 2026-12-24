@@ -1,0 +1,10 @@
+[project]
+name = "spruce-eval"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "triton==3.9.0",
+    "cupy-cuda13x==14.2.0",
+    "scipy==1.16.3",
+    "matplotlib==3.11.2",
+]

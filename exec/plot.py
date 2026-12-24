@@ -1,6 +1,5 @@
 import csv
 import math
-import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
@@ -10,7 +9,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import CASES
 
 
