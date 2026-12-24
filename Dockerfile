@@ -26,7 +26,7 @@ RUN uv python pin 3.12
 ARG CUDA_ARCH=86
 ARG BUILD_JOBS
 
-RUN --mount=type=bind,target=/work \
+RUN --mount=type=bind,target=/work,rw \
     cmake -S . -B /tmp/spruce-eval-build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_CUDA_ARCHITECTURES="${CUDA_ARCH}" \
