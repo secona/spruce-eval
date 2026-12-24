@@ -2,7 +2,7 @@ from pathlib import Path
 
 directory = Path(__file__).resolve().parent
 data = directory / "data"
-bin_dir = directory.parent / "build/bin"
+bin_dir = "/opt/spruce/bin"
 
 matmul = "ij,jk->ik"
 mttkrp = "ijk,jr,kr->ir"
