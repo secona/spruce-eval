@@ -7,6 +7,7 @@ COPY --from=spruce /opt/spruce /opt/spruce
 
 # Install UV.
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+RUN uv python pin 3.12
 
 # Install NSight Compute.
 RUN apt-get update \
